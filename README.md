@@ -2,6 +2,11 @@
 
 An Ansible role which installs and configures [vlinsert] on Linux
 
+Roles for other VictroiaLogs components:
+[vlstorage](https://github.com/Xolog/vlstorage)
+[vlinsert](https://github.com/Xolog/vlinsert)
+[vlselect](https://github.com/Xolog/vlselect)
+
 ## Requirements
 
 Ansible 2.8+
