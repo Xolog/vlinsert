@@ -1,0 +1,11 @@
+---
+vlinsert_docker_network_name: prom_network
+vlinsert_container_name: vlinsert
+vlinsert_docker_image: "victoriametrics/victoria-logs:v1.49.0"
+vlinsert_docker_labels:
+  - vlinsert
+vlinsert_address: "127.0.0.1"
+
+vlinsert_command:
+  - '--storageNode={{ ansible_host }}:9491'
+  - '--httpListenAddr=:9481'

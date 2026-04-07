@@ -1,0 +1,19 @@
+---
+- name: VLInsert | Start docker vlinsert container
+  community.docker.docker_compose_v2:
+    state: present
+    project_name: vlinsert
+    definition:
+      services:
+        vlinsert:
+          image: "{{ vlinsert_docker_image }}"
+          container_name: "{{ vlinsert_container_name }}"
+          command: "{{ vlinsert_command }}"
+          ports:
+            - "{{ vlinsert_address }}:9481:9481"
+          hostname: "{{ vlinsert_container_name }}"
+          restart: always
+      networks:
+        default:
+          external: true
+          name: "{{ vlinsert_docker_network_name }}"
